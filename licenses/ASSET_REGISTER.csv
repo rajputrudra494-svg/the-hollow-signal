@@ -1,0 +1,3 @@
+asset_path,source,author,licence,licence_url,attribution_required,modified,date_added,notes
+game/assets/audio/**/*.wav,tools/generate_proto_audio.py,The Hollow Signal project,Original (project-owned),,no,n/a,2026-12-13,Synthesised placeholder audio; replace in vertical slice
+game/icon.svg,original,The Hollow Signal project,Original (project-owned),,no,n/a,2026-12-13,Placeholder icon

@@ -1,0 +1,17 @@
+# Godot
+game/.godot/
+game/*.translation
+# Builds, logs, screenshots
+builds/
+# Blender autosaves / backups (sources are backed up outside Git — see docs)
+*.blend1
+*.blend2
+blender/**/*.blend
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
+*.pyc
+# Local settings
+.claude/settings.local.json
