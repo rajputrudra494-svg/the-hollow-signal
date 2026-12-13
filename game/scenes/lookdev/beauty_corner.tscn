@@ -1,0 +1,175 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/lookdev/beauty_corner.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://assets/models/vs0/SM_vs0_ground.glb" id="2_ground"]
+[ext_resource type="PackedScene" path="res://assets/models/vs0/SM_vs0_corner_building.glb" id="3_building"]
+[ext_resource type="PackedScene" path="res://assets/models/vs0/SM_vs0_clapboard_house.glb" id="4_house"]
+[ext_resource type="PackedScene" path="res://assets/models/vs0/SM_vs0_streetlamp_sodium.glb" id="5_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/vs0/SM_vs0_pa_horn_pole.glb" id="6_horns"]
+[ext_resource type="PackedScene" path="res://assets/models/vs0/SM_vs0_utility_pole.glb" id="7_pole"]
+[ext_resource type="Script" path="res://scripts/visual/environment_profile.gd" id="8_profile"]
+[ext_resource type="Script" path="res://scripts/visual/weather.gd" id="9_weather"]
+
+[sub_resource type="Environment" id="Env_night"]
+background_mode = 1
+background_color = Color(0.03, 0.037, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.32, 0.37, 0.48, 1)
+ambient_light_energy = 0.24
+tonemap_mode = 4
+tonemap_exposure = 1.0
+ssao_radius = 1.2
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.04
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.1, 0.115, 0.14, 1)
+fog_density = 0.028
+fog_sky_affect = 1.0
+volumetric_fog_density = 0.018
+volumetric_fog_albedo = Color(0.72, 0.74, 0.78, 1)
+volumetric_fog_length = 48.0
+volumetric_fog_ambient_inject = 0.35
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.8
+
+[sub_resource type="CameraAttributesPractical" id="CamAttr"]
+
+[sub_resource type="SphereMesh" id="BeaconMesh"]
+radius = 0.6
+height = 1.2
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="BeaconMat"]
+albedo_color = Color(0.2, 0.01, 0.01, 1)
+emission_enabled = true
+emission = Color(1, 0.08, 0.05, 1)
+emission_energy_multiplier = 60.0
+
+[node name="BeautyCorner" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_night")
+camera_attributes = SubResource("CamAttr")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.766044, 0.383022, -0.516226, 0, 0.803857, 0.594823, 0.642788, 0.456462, -0.615213, 0, 30, 0)
+light_color = Color(0.56, 0.65, 0.88, 1)
+light_energy = 0.55
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 60.0
+
+[node name="EnvironmentProfile" type="Node" parent="." node_paths=PackedStringArray("world_environment", "sun")]
+script = ExtResource("8_profile")
+world_environment = NodePath("../WorldEnvironment")
+sun = NodePath("../Moon")
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("9_weather")
+
+[node name="Ground" parent="." instance=ExtResource("2_ground")]
+
+[node name="CornerBuilding" parent="." instance=ExtResource("3_building")]
+
+[node name="ClapboardHouse" parent="." instance=ExtResource("4_house")]
+
+[node name="LampCorner" parent="." instance=ExtResource("5_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.15, 2.55)
+
+[node name="LampEast" parent="." instance=ExtResource("5_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.15, 2.55)
+
+[node name="LampSouthBroken" parent="." instance=ExtResource("5_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 0.15, 10.95)
+
+[node name="LampNorth" parent="." instance=ExtResource("5_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.3, 0.15, -24)
+
+[node name="HornPole" parent="." instance=ExtResource("6_horns")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -1.6, 0.15, 1.6)
+
+[node name="PoleWest" parent="." instance=ExtResource("7_pole")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0.15, -1.4)
+
+[node name="PoleSouth" parent="." instance=ExtResource("7_pole")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0.15, 11.6)
+
+[node name="PoleNorth" parent="." instance=ExtResource("7_pole")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0.15, -27)
+
+[node name="SodiumCorner" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 7.5, 6.72, 4.59)
+light_color = Color(1, 0.6, 0.28, 1)
+light_energy = 7.0
+light_volumetric_fog_energy = 1.6
+light_bake_mode = 1
+shadow_enabled = true
+shadow_blur = 1.2
+spot_range = 18.0
+spot_attenuation = 0.9
+spot_angle = 68.0
+spot_angle_attenuation = 0.6
+
+[node name="SodiumEast" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 26, 6.72, 4.59)
+light_color = Color(1, 0.6, 0.28, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 1.6
+light_bake_mode = 1
+spot_range = 17.0
+spot_attenuation = 0.9
+spot_angle = 68.0
+spot_angle_attenuation = 0.6
+
+[node name="SodiumNorth" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -5.34, 6.72, -24)
+light_color = Color(1, 0.6, 0.28, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 1.6
+light_bake_mode = 1
+spot_range = 17.0
+spot_attenuation = 0.9
+spot_angle = 68.0
+spot_angle_attenuation = 0.6
+
+[node name="WindowLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.15, 5.35, -2.9)
+light_color = Color(1, 0.74, 0.46, 1)
+light_energy = 1.6
+light_bake_mode = 1
+omni_range = 5.5
+
+[node name="ShopGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.2, -4.2)
+light_color = Color(0.55, 0.68, 0.75, 1)
+light_energy = 0.25
+light_bake_mode = 1
+omni_range = 6.0
+
+[node name="Beacon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 72, -175)
+cast_shadow = 0
+mesh = SubResource("BeaconMesh")
+surface_material_override/0 = SubResource("BeaconMat")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4, 3)
+size = Vector3(60, 14, 44)
+origin_offset = Vector3(0, -2.4, 0)
+ambient_mode = 0
+
+[node name="LightmapGI" type="LightmapGI" parent="."]
+quality = 0
+bounces = 2
+directional = true
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(0.707107, -0.12, 0.696, 0, 0.985, 0.17, -0.707107, -0.12, 0.696, -9, 1.65, 12)
+fov = 70.0
+far = 400.0

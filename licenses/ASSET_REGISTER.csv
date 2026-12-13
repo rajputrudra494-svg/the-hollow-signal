@@ -1,3 +1,6 @@
 asset_path,source,author,licence,licence_url,attribution_required,modified,date_added,notes
 game/assets/audio/**/*.wav,tools/generate_proto_audio.py,The Hollow Signal project,Original (project-owned),,no,n/a,2026-12-13,Synthesised placeholder audio; replace in vertical slice
 game/icon.svg,original,The Hollow Signal project,Original (project-owned),,no,n/a,2026-12-13,Placeholder icon
+game/assets/textures/vs0/*.png,tools/generate_vs0_textures.py,The Hollow Signal project,Original (project-owned),,no,n/a,2026-12-13,Procedurally generated look-dev textures; may be replaced by CC0 scans
+game/assets/models/vs0/*.glb,blender/scripts/vs0_beauty_corner.py,The Hollow Signal project,Original (project-owned),,no,n/a,2026-12-13,VS-0 beauty corner look-dev assets (Blender headless)
+docs/visual/listener/*.png,blender/scripts/vs0_listener_silhouettes.py,The Hollow Signal project,Original (project-owned),,no,n/a,2026-12-13,Listener silhouette design studies

@@ -102,6 +102,12 @@ func _build_environment() -> void:
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = 40.0
 	add_child(moon)
+	# Quality preset + brightness calibration (local presentation only).
+	var profile := EnvironmentProfile.new()
+	profile.world_environment = we
+	profile.sun = moon
+	profile.base_exposure = 1.1
+	add_child(profile)
 
 
 func _build_street() -> void:

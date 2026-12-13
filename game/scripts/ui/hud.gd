@@ -121,7 +121,7 @@ func _build_journal(root: Control) -> void:
 
 
 func _build_pause(root: Control) -> void:
-	_pause = _panel(root, 460, 420)
+	_pause = _panel(root, 460, 500)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	_pause.add_child(vb)
@@ -130,6 +130,16 @@ func _build_pause(root: Control) -> void:
 	_slider(vb, "Mouse sensitivity", 0.0005, 0.008, Settings.mouse_sensitivity, func(v: float) -> void: Settings.mouse_sensitivity = v)
 	_slider(vb, "Field of view", 60, 100, Settings.fov, func(v: float) -> void: Settings.fov = v)
 	_slider(vb, "Master volume (dB)", -40, 6, Settings.master_volume_db, func(v: float) -> void: Settings.master_volume_db = v)
+	_slider(vb, "Brightness", 0.5, 2.5, Settings.brightness, func(v: float) -> void: Settings.brightness = v)
+	var quality := OptionButton.new()
+	quality.add_item("Graphics: Auto (%s)" % Settings.QUALITY_NAMES[Settings.auto_quality()], 0)
+	for i in Settings.QUALITY_NAMES.size():
+		quality.add_item("Graphics: " + Settings.QUALITY_NAMES[i], i + 1)
+	quality.select(Settings.quality + 1)
+	quality.item_selected.connect(func(idx: int) -> void:
+		Settings.quality = idx - 1
+		Settings.apply())
+	vb.add_child(quality)
 	var flash := CheckBox.new()
 	flash.text = "Reduce flashing lights"
 	flash.button_pressed = Settings.reduce_flashing

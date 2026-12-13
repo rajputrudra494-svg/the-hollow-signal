@@ -47,4 +47,20 @@ anti_aliasing/quality/msaa_3d=0
 anti_aliasing/quality/screen_space_aa=1
 lights_and_shadows/directional_shadow/size=2048
 lights_and_shadows/positional_shadow/atlas_size=2048
+reflections/reflection_atlas/reflection_count=8
 environment/defaults/default_clear_color=Color(0.02, 0.022, 0.026, 1)
+
+[shader_globals]
+
+vesper_wetness={
+"type": "float",
+"value": 0.0
+}
+vesper_wind={
+"type": "float",
+"value": 0.4
+}
+vesper_time={
+"type": "float",
+"value": 0.0
+}

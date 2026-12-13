@@ -18,6 +18,11 @@ var _diag: Label
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# First launch: brightness calibration before anything else (skipped by
+	# automated tests, which never show UI).
+	if not Settings.calibrated and not AutoTest.active:
+		get_tree().change_scene_to_file.call_deferred(GameConfig.CALIBRATION)
+		return
 	var bg := ColorRect.new()
 	bg.color = Color(0.025, 0.027, 0.03)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -47,6 +52,9 @@ func _ready() -> void:
 	left.add_child(_name)
 	_spacer(left, 8)
 	_button(left, "Investigate alone", _on_solo)
+	_spacer(left, 8)
+	_button(left, "Brightness", func() -> void: get_tree().change_scene_to_file(GameConfig.CALIBRATION))
+	_button(left, "Look-dev: Main Street corner (VS-0)", func() -> void: get_tree().change_scene_to_file(GameConfig.LOOKDEV_CORNER))
 	_spacer(left, 8)
 	_button(left, "Quit", func() -> void: get_tree().quit())
 	_spacer(left, 18)

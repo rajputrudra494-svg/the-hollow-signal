@@ -25,6 +25,8 @@ const INTERACT_VALIDATE_DISTANCE := 3.75
 
 const PROTOTYPE_LEVEL := "res://scenes/levels/proto_main_street.tscn"
 const MAIN_MENU := "res://scenes/boot/main.tscn"
+const CALIBRATION := "res://scenes/ui/brightness_calibration.tscn"
+const LOOKDEV_CORNER := "res://scenes/lookdev/beauty_corner.tscn"
 
 ## Investigator slots. Cosmetic + dialogue only: no slot has abilities the
 ## others lack, so a solo player never misses gameplay.

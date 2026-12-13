@@ -13,6 +13,15 @@ var player_name: String = ""
 ## Accessibility: reduces flicker / strobe intensity of horror lighting.
 var reduce_flashing: bool = false
 var captions: bool = true
+## Video. quality: -1 = auto (Low on integrated GPUs, Medium otherwise),
+## 0 = Low, 1 = Medium, 2 = High. See docs/visual/TECHNICAL_REQUIREMENTS.md 3.
+var quality: int = -1
+## Exposure multiplier set by the brightness calibration screen.
+var brightness: float = 1.0
+## False until the player has seen the calibration screen once.
+var calibrated: bool = false
+
+const QUALITY_NAMES := ["Low", "Medium", "High"]
 
 
 func _ready() -> void:
@@ -30,6 +39,9 @@ func load_settings() -> void:
 		player_name = cfg.get_value("player", "name", player_name)
 		reduce_flashing = cfg.get_value("accessibility", "reduce_flashing", reduce_flashing)
 		captions = cfg.get_value("accessibility", "captions", captions)
+		quality = cfg.get_value("video", "quality", quality)
+		brightness = cfg.get_value("video", "brightness", brightness)
+		calibrated = cfg.get_value("video", "calibrated", calibrated)
 	if player_name.strip_edges().is_empty():
 		player_name = "Investigator"
 	apply()
@@ -43,12 +55,25 @@ func save_settings() -> void:
 	cfg.set_value("player", "name", player_name)
 	cfg.set_value("accessibility", "reduce_flashing", reduce_flashing)
 	cfg.set_value("accessibility", "captions", captions)
+	cfg.set_value("video", "quality", quality)
+	cfg.set_value("video", "brightness", brightness)
+	cfg.set_value("video", "calibrated", calibrated)
 	cfg.save(PATH)
 
 
 func apply() -> void:
 	AudioServer.set_bus_volume_db(0, master_volume_db)
 	changed.emit()
+
+
+## The preset actually in use (resolves "auto").
+func effective_quality() -> int:
+	return clampi(quality, 0, 2) if quality >= 0 else auto_quality()
+
+
+## What "auto" picks on this machine: Low on integrated GPUs, else Medium.
+func auto_quality() -> int:
+	return 0 if RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU else 1
 
 
 func _setup_input() -> void:
